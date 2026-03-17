@@ -1,0 +1,66 @@
+<header class="navbar">
+
+  <!-- Mobile hamburger -->
+  <button class="menu-btn" (click)="toggleMenu()">
+    ☰
+  </button>
+
+  <!-- Logo -->
+  <div class="logo">
+    <!-- <img ngSrc="./assets/logo_bar.png" alt="LogoBar" height="70px"> -->
+    <img src="./assets/logo_navbar.png" height="70px" alt="LogoBar">
+  </div>
+
+
+  <!-- Search -->
+  <div class="search">
+    <div class="search-box">
+      <span class="search-icon">
+        <!-- SVG ICON -->
+        <svg viewBox="0 0 24 24">
+          <path d="M21 21l-4.35-4.35m1.6-5.15a7 7 0 11-14 0 7 7 0 0114 0z" stroke="currentColor" stroke-width="2"
+            fill="none" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </span>
+      <input type="text" placeholder="Buscar en LA INDUMENTARIA">
+    </div>
+  </div>
+
+
+  <!-- Desktop links -->
+  <nav class="links">
+    <a>Favoritos</a>
+    <a>Locales seguidos</a>
+    <a routerLink="/iniciar-sesion" class="login">Iniciar sesión</a>
+  </nav>
+
+  <!-- Mobile heart -->
+  <div class="mobile-heart">
+    ❤
+  </div>
+
+</header>
+
+<!-- Overlay -->
+<div class="overlay" [class.active]="isMenuOpen" (click)="toggleMenu()">
+</div>
+
+<!-- Side Drawer -->
+<aside class="drawer" [class.open]="isMenuOpen">
+
+  <div class="drawer-header">
+    <div class="avatar"></div>
+    <button class="close-btn" (click)="toggleMenu()">✕</button>
+  </div>
+
+  <ul>
+    <a routerLink="/iniciar-sesion" class="login">Iniciar sesión</a>
+    <li>Ver favoritos</li>
+    <li>Tiendas seguidas</li>
+    <li>Contactanos</li>
+    <hr>
+    <li>Preguntas frecuentes</li>
+    <li>Política de privacidad</li>
+  </ul>
+
+</aside>

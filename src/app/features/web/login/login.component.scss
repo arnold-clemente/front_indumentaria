@@ -1,0 +1,146 @@
+.login-container {
+  height: 100vh;
+  background: #f0f0f0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.login-card {
+  width: 420px;
+  background: #ffffff;
+  padding: 40px;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.logo {
+  text-align: center;
+  margin-bottom: 30px;
+
+  h1 {
+    margin: 0;
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: 2px;
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 700;
+  }
+}
+
+.form-group {
+  margin-bottom: 20px;
+  position: relative;
+
+  input {
+    width: 100%;
+    padding: 14px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 15px;
+    outline: none;
+    transition: 0.2s;
+
+    &:focus {
+      border-color: #2c77c4;
+    }
+
+    &.invalid {
+      border-color: #e53935;
+    }
+  }
+}
+
+.password-group {
+  position: relative;
+
+  .eye {
+    position: absolute;
+    right: 15px;
+    top: 12px;
+    cursor: pointer;
+    font-size: 18px;
+    opacity: 0.6;
+
+    &:hover {
+      opacity: 1;
+    }
+  }
+}
+
+.error {
+  margin-top: 6px;
+  color: #e53935;
+  font-size: 12px;
+}
+
+.forgot {
+  text-align: right;
+  font-size: 13px;
+  color: #2c77c4;
+  margin-bottom: 20px;
+  cursor: pointer;
+}
+
+.btn-primary {
+  width: 100%;
+  padding: 14px;
+  background: #2c77c4;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  margin-bottom: 15px;
+  cursor: pointer;
+  transition: 0.2s;
+
+  &:hover {
+    background: #2569b0;
+  }
+}
+
+.btn-secondary {
+  width: 100%;
+  padding: 14px;
+  background: #6d6d6d;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  cursor: pointer;
+  transition: 0.2s;
+
+  &:hover {
+    background: #5a5a5a;
+  }
+}
+
+.buyer-link {
+  text-align: center;
+  font-size: 14px;
+
+  a {
+    color: #2c77c4;
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.backend-error {
+  margin-bottom: 15px;
+  padding: 10px;
+  border-radius: 6px;
+  background: #fdecea;
+  color: #d32f2f;
+  font-size: 14px;
+  text-align: center;
+}

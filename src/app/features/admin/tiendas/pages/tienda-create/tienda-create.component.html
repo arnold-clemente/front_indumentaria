@@ -1,0 +1,65 @@
+<div class="card">
+    <div class="card-header">
+        <h4 class="mb-0">
+            <i class="fa-solid fa-map me-2"></i>
+            Mapa de Ubicación - Buenos Aires
+        </h4>
+        <small class="text-muted">
+            Arrastra el marcador azul o haz clic en cualquier lugar del mapa para agregar una nueva tienda
+        </small>
+    </div>
+
+    <div class="card-body">
+        <div id="map" style="height: 500px; width: 100%; border-radius: 8px; border: 1px solid #ddd;"></div>
+    </div>
+</div>
+
+<!-- Modal para agregar nueva tienda -->
+@if (showModal) {
+<div class="modal-overlay" (click)="cerrarModal()">
+    <div class="modal-container" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+            <h5 class="modal-title">
+                <i class="fa-solid fa-store me-2"></i>
+                Agregar Nueva Tienda
+            </h5>
+            <button type="button" class="btn-close" (click)="cerrarModal()">×</button>
+        </div>
+
+        <div class="modal-body">
+            <div class="mb-3">
+                <label class="form-label">Nombre de la tienda</label>
+                <input type="text" class="form-control" [(ngModel)]="nuevaDescripcion"
+                    placeholder="Ej: Tienda Centro, Sucursal Norte, etc." autofocus>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label class="form-label">Latitud</label>
+                    <input type="text" class="form-control" [value]="nuevaLat.toFixed(6)" readonly>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Longitud</label>
+                    <input type="text" class="form-control" [value]="nuevaLng.toFixed(6)" readonly>
+                </div>
+            </div>
+
+            <div class="alert alert-info small">
+                <i class="fa-solid fa-info-circle me-2"></i>
+                La ubicación se seleccionó en el mapa. Completa el nombre para guardar.
+            </div>
+        </div>
+
+        <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" (click)="cerrarModal()">
+                Cancelar
+            </button>
+            <button type="button" class="btn btn-primary" (click)="guardarNuevaTienda()"
+                [disabled]="!nuevaDescripcion.trim()">
+                <i class="fa-solid fa-save me-2"></i>
+                Guardar Tienda
+            </button>
+        </div>
+    </div>
+</div>
+}

@@ -1,0 +1,310 @@
+@if (visible) {
+<div class="modal fade show d-block" tabindex="-1" style="background: rgba(0,0,0,.5)">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title">
+                    <i class="fa-solid" [class.fa-user-plus]="mode === 'create'" [class.fa-user-pen]="mode === 'edit'"
+                        [class.fa-user]="mode === 'view'"></i>
+                    @if (mode === 'create') { Nuevo Usuario }
+                    @if (mode === 'edit') { Editar Usuario }
+                    @if (mode === 'view') { Ver Usuario }
+                </h5>
+                <button type="button" class="btn-close btn-close-white" (click)="cerrar()"></button>
+            </div>
+
+            <form [formGroup]="form" (ngSubmit)="guardar()" class="p-3">
+
+                <div class="modal-body">
+
+                    <!-- Sección de Avatar mejorada -->
+                    <div class="text-center mb-4">
+                        <div class="avatar-upload position-relative d-inline-block">
+                            @if (previewUrl) {
+                            <img [src]="previewUrl" class="rounded-circle border border-3 border-primary"
+                                style="width: 120px; height: 120px; object-fit: cover;">
+                            } @else {
+                            <div class="rounded-circle bg-light d-flex align-items-center justify-content-center border"
+                                style="width: 120px; height: 120px;">
+                                <i class="fa-solid fa-user fa-3x text-secondary"></i>
+                            </div>
+                            }
+
+                            @if (mode !== 'view') {
+                            <label for="avatarInput"
+                                class="position-absolute bottom-0 end-0 bg-primary rounded-circle p-2"
+                                style="cursor: pointer; transform: translate(0, -25%);">
+                                <i class="fa-solid fa-camera text-white"></i>
+                                <input type="file" id="avatarInput" class="d-none" (change)="onFileChange($event)"
+                                    accept="image/*">
+                            </label>
+                            }
+                        </div>
+                        @if (mode !== 'view') {
+                        <small class="text-muted d-block mt-2">Haz clic en el ícono para cambiar la foto</small>
+                        }
+                    </div>
+
+                    <!-- Datos Personales -->
+                    <div class="card mb-3">
+                        <div class="card-header bg-light">
+                            <h6 class="mb-0"><i class="fa-solid fa-user me-2"></i>Datos Personales</h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-12 mb-3">
+                                    <label class="form-label fw-semibold">Nombres <span
+                                            class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" formControlName="nombres"
+                                        [class.is-invalid]="f['nombres'].touched && f['nombres'].invalid"
+                                        [attr.disabled]="isControlDisabled('nombres') ? true : null">
+                                    @if (f['nombres'].touched && f['nombres'].invalid && !getErrorMessage('nombres')) {
+                                    <small class="text-danger">
+                                        <i class="fa-solid fa-circle-exclamation me-1"></i>
+                                        {{
+                                        f['nombres'].errors?.['required']
+                                        ? 'Campo obligatorio'
+                                        : 'Maximo 50 caracteres'
+                                        }}
+                                    </small>
+                                    }
+                                    @if (getErrorMessage('nombres')) {
+                                    <small class="text-danger">
+                                        <i class="fa-solid fa-circle-exclamation me-1"></i>
+                                        {{ getErrorMessage('nombres') }}
+                                    </small>
+                                    }
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-semibold">Apellido Paterno</label>
+                                    <input type="text" class="form-control" formControlName="paterno"
+                                        [class.is-invalid]="f['paterno'].touched && f['paterno'].invalid"
+                                        [attr.disabled]="isControlDisabled('paterno') ? true : null">
+                                    @if (f['paterno'].touched && f['paterno'].invalid && !getErrorMessage('paterno')) {
+                                    <small class="text-danger">
+                                        <i class="fa-solid fa-circle-exclamation me-1"></i>
+                                        Máximo 50 caracteres
+                                    </small>
+                                    }
+
+                                    @if (getErrorMessage('paterno')) {
+                                    <small class="text-danger">
+                                        <i class="fa-solid fa-circle-exclamation me-1"></i>
+                                        {{ getErrorMessage('paterno') }}
+                                    </small>
+                                    }
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-semibold">Apellido Materno</label>
+                                    <input type="text" class="form-control" formControlName="materno"
+                                        [class.is-invalid]="f['materno'].touched && f['materno'].invalid"
+                                        [attr.disabled]="isControlDisabled('materno') ? true : null">
+                                    @if (f['materno'].touched && f['materno'].invalid && !getErrorMessage('materno')) {
+                                    <small class="text-danger">
+                                        <i class="fa-solid fa-circle-exclamation me-1"></i>
+                                        Máximo 50 caracteres
+                                    </small>
+                                    }
+
+                                    @if (getErrorMessage('materno')) {
+                                    <small class="text-danger">
+                                        <i class="fa-solid fa-circle-exclamation me-1"></i>
+                                        {{ getErrorMessage('materno') }}
+                                    </small>
+                                    }
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-semibold">Carnet de Identidad</label>
+                                    <input type="number" class="form-control" formControlName="ci"
+                                        [class.is-invalid]="f['ci'].touched && f['ci'].invalid"
+                                        [attr.disabled]="isControlDisabled('ci') ? true : null"
+                                        placeholder="Ej: 1234567">
+                                    @if (f['ci'].touched && f['ci'].invalid && !getErrorMessage('ci')) {
+                                    <small class="text-danger">
+                                        <i class="fa-solid fa-circle-exclamation me-1"></i>
+                                        {{ f['ci'].errors?.['required'] ? 'Campo obligatorio' : 'Maximo 12 caracteres'
+                                        }}
+                                    </small>
+                                    }
+
+                                    @if (getErrorMessage('ci')) {
+                                    <small class="text-danger">
+                                        <i class="fa-solid fa-circle-exclamation me-1"></i>
+                                        {{ getErrorMessage('ci') }}
+                                    </small>
+                                    }
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-semibold">Celular</label>
+                                    <input type="tel" class="form-control" formControlName="celular"
+                                        [class.is-invalid]="f['celular'].touched && f['celular'].invalid"
+                                        [attr.disabled]="isControlDisabled('celular') ? true : null"
+                                        placeholder="Ej: 60000000">
+                                    @if (f['celular'].touched && f['celular'].invalid && !getErrorMessage('celular')) {
+                                    <small class="text-danger">
+                                        <i class="fa-solid fa-circle-exclamation me-1"></i>
+                                        {{
+                                        f['celular'].errors?.['required']
+                                        ? 'Campo obligatorio'
+                                        : 'Maximo 25 caracteres'
+                                        }}
+                                    </small>
+                                    }
+
+                                    @if (getErrorMessage('celular')) {
+                                    <small class="text-danger">
+                                        <i class="fa-solid fa-circle-exclamation me-1"></i>
+                                        {{ getErrorMessage('celular') }}
+                                    </small>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Datos de Acceso -->
+                    <div class="card mb-3">
+                        <div class="card-header bg-light">
+                            <h6 class="mb-0"><i class="fa-solid fa-lock me-2"></i>Datos de Acceso</h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-semibold">Usuario <span
+                                            class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" formControlName="usuario"
+                                        [class.is-invalid]="f['usuario'].touched && f['usuario'].invalid"
+                                        [attr.disabled]="isControlDisabled('usuario') ? true : null"
+                                        placeholder="Nombre de usuario">
+                                    @if (f['usuario'].touched && f['usuario'].invalid && !getErrorMessage('usuario')) {
+                                    <small class="text-danger">
+                                        <i class="fa-solid fa-circle-exclamation me-1"></i>
+                                        {{
+                                        f['usuario'].errors?.['required']
+                                        ? 'Usuario obligatorio'
+                                        : 'Maximo 100 caracteres'
+                                        }}
+                                    </small>
+                                    }
+
+                                    @if (getErrorMessage('usuario')) {
+                                    <small class="text-danger">
+                                        <i class="fa-solid fa-circle-exclamation me-1"></i>
+                                        {{ getErrorMessage('usuario') }}
+                                    </small>
+                                    }
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-semibold">Correo Electrónico <span
+                                            class="text-danger">*</span></label>
+                                    <input type="email" class="form-control" formControlName="correo"
+                                        [class.is-invalid]="f['correo'].touched && f['correo'].invalid"
+                                        [attr.disabled]="isControlDisabled('correo') ? true : null"
+                                        placeholder="ejemplo@correo.com">
+                                    @if (f['correo'].touched && f['correo'].invalid && !getErrorMessage('correo')) {
+                                    <small class="text-danger">
+                                        <i class="fa-solid fa-circle-exclamation me-1"></i>
+                                        {{ f['correo'].errors?.['required'] ? 'Correo obligatorio' : 'Correo inválido'
+                                        }}
+                                    </small>
+                                    }
+                                    @if (getErrorMessage('correo')) {
+                                    <small class="text-danger">
+                                        <i class="fa-solid fa-circle-exclamation me-1"></i>
+                                        {{ getErrorMessage('correo') }}
+                                    </small>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Configuración del Usuario -->
+                    <div class="card mb-3">
+                        <div class="card-header bg-light">
+                            <h6 class="mb-0"><i class="fa-solid fa-gear me-2"></i>Configuración</h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                @if (mode === 'view') {
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-semibold">Rol</label>
+
+                                    <input type="text" class="form-control" [value]="user?.rol_nombre" readonly>
+                                </div>
+                                }
+                                @if(mode !== 'view'){
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-semibold">Rol <span class="text-danger">*</span></label>
+                                    <select class="form-select" formControlName="rol_id"
+                                        [class.is-invalid]="f['rol_id'].touched && f['rol_id'].invalid"
+                                        [attr.disabled]="isControlDisabled('rol_id') ? true : null">
+                                        <option value="" disabled>Seleccione un rol</option>
+                                        @for (r of roles; track r.rol_id) {
+                                        <option [value]="r.rol_id">
+                                            {{ r.nombre }}
+                                        </option>
+                                        }
+                                    </select>
+                                    @if (f['rol_id'].touched && f['rol_id'].invalid && !getErrorMessage('rol_id')) {
+                                    <small class="text-danger">
+                                        <i class="fa-solid fa-circle-exclamation me-1"></i>
+                                        {{ 'Correo obligatorio' }}
+                                    </small>
+                                    }
+
+                                    @if (getErrorMessage('rol_id')) {
+                                    <small class="text-danger">
+                                        <i class="fa-solid fa-circle-exclamation me-1"></i>
+                                        {{ getErrorMessage('rol_id') }}
+                                    </small>
+                                    }
+                                </div>
+                                }
+                                @if (mode !== 'create') {
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-semibold d-block">Estado</label>
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input" type="checkbox"
+                                            [checked]="form.value.estado === 1" (change)="onEstadoChange($event)"
+                                            [disabled]="mode === 'view'" id="estadoSwitch">
+                                        <label class="form-check-label" for="estadoSwitch">
+                                            <span class="badge" [class.bg-success]="form.value.estado === 1"
+                                                [class.bg-danger]="form.value.estado !== 1">
+                                                {{ form.value.estado === 1 ? 'Activo' : 'Inactivo' }}
+                                            </span>
+                                        </label>
+                                    </div>
+                                </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="modal-footer border-0 pt-0">
+                    <button type="button" class="btn btn-outline-secondary" (click)="cerrar()">
+                        <i class="fa-solid fa-times me-1"></i>
+                        Cancelar
+                    </button>
+
+                    @if (mode !== 'view') {
+                    <button type="submit" class="btn btn-primary px-4" [disabled]="form.invalid && form.touched">
+                        <i class="fa-solid fa-save me-1"></i>
+                        {{ mode === 'create' ? 'Guardar Usuario' : 'Actualizar Usuario' }}
+                    </button>
+                    }
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>
+}

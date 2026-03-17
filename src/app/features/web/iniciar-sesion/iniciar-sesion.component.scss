@@ -1,0 +1,168 @@
+.login-wrapper {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f5f6f8;
+  padding: 20px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  background: white;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.05);
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 25px;
+  font-size: 22px;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  margin: 20px 0;
+
+  span {
+    margin: 0 10px;
+    font-size: 14px;
+    color: #888;
+  }
+
+  &::before,
+  &::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #ddd;
+  }
+}
+
+.btn-facebook {
+  width: 100%;
+  border: 1px solid #4267B2;
+  background: white;
+  color: #4267B2;
+  padding: 10px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: 0.3s;
+
+  &:hover {
+    background: #4267B2;
+    color: white;
+  }
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+label {
+  font-size: 14px;
+  font-weight: 500;
+  margin-top: 10px;
+}
+
+input {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  font-size: 14px;
+
+  &:focus {
+    border-color: #5b7cff;
+    outline: none;
+  }
+}
+
+.password-container {
+  position: relative;
+
+  .eye {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+  }
+}
+
+.forgot {
+  font-size: 13px;
+  margin-top: 8px;
+
+  a {
+    color: #5b7cff;
+    cursor: pointer;
+  }
+}
+
+.btn-primary {
+  margin-top: 20px;
+  background: linear-gradient(90deg, #5b7cff, #4e6be8);
+  border: none;
+  color: white;
+  padding: 12px;
+  border-radius: 30px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+
+  &:hover {
+    opacity: 0.9;
+  }
+}
+
+.register-label {
+  text-align: center;
+  margin: 20px 0 10px;
+  font-size: 14px;
+}
+
+.btn-outline {
+  width: 100%;
+  border: 1px solid #5b7cff;
+  background: white;
+  color: #5b7cff;
+  padding: 10px;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: 0.3s;
+
+  &:hover {
+    background: #5b7cff;
+    color: white;
+  }
+}
+
+.btn-business {
+  margin-top: 20px;
+  width: 100%;
+  border: 1px solid #ddd;
+  background: #f9fafb;
+  border-radius: 14px;
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  text-decoration: none;
+
+  small {
+    display: block;
+    font-size: 12px;
+    color: #777;
+  }
+
+  .arrow {
+    font-size: 20px;
+  }
+}

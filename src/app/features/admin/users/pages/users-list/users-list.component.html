@@ -1,0 +1,190 @@
+<app-user-form-modal [visible]="mostrarModalCrear || mostrarModalEditar || mostrarModalView" [mode]="modalMode"
+    [user]="usuarioSeleccionado" [roles]="roles" (close)="cerrarModal()" (save)="guardarUsuario($event)">
+</app-user-form-modal>
+<div class="card">
+
+    <div class="card-header">
+
+        <div class="text-start mb-2" *appCan="permisos.USUARIO.CREATE">
+            <button class="btn btn-primary btn-sm" (click)="abrirCrear()">
+                Registro Nuevo
+            </button>
+        </div>
+
+        <div class="row align-items-center">
+
+            <div class="col">
+                <input type="text" class="form-control" placeholder="Buscar..." (input)="onSearch($event)" />
+            </div>
+
+            <div class="col text-end">
+                <label class="me-2">Mostrar:</label>
+                <select class="form-select d-inline-block w-auto" [value]="limit" (change)="cambiarLimit($event)">
+                    <option value="5">5</option>
+                    <option value="10">10</option>
+                    <option value="20">20</option>
+                    <option value="50">50</option>
+                </select>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover">
+                <thead>
+                    <tr>
+                        <th (click)="ordenar('usuario_id')" style="cursor:pointer">
+                            <span>Acciones</span>
+                            @if (isSorted('usuario_id')) {
+                            <i class="fa-solid ms-1" [class.fa-sort-up]="isAsc('usuario_id')"
+                                [class.fa-sort-down]="!isAsc('usuario_id')">
+                            </i>
+                            }
+                        </th>
+                        <th (click)="ordenar('nombre_completo')" style="cursor:pointer">
+                            <span>Nombre</span>
+                            @if (isSorted('nombre_completo')) {
+                            <i class="fa-solid ms-1" [class.fa-sort-up]="isAsc('nombre_completo')"
+                                [class.fa-sort-down]="!isAsc('nombre_completo')">
+                            </i>
+                            }
+                        </th>
+                        <th (click)="ordenar('usuario')">
+                            <span>Usuario</span>
+                            @if (isSorted('usuario')) {
+                            <i class="fa-solid ms-1" [class.fa-sort-up]="isAsc('usuario')"
+                                [class.fa-sort-down]="!isAsc('usuario')">
+                            </i>
+                            }
+                        </th>
+                        <th (click)="ordenar('correo')">
+                            <span>Correo</span>
+                            @if (isSorted('correo')) {
+                            <i class="fa-solid ms-1" [class.fa-sort-up]="isAsc('correo')"
+                                [class.fa-sort-down]="!isAsc('correo')">
+                            </i>
+                            }
+                        </th>
+                        <th (click)="ordenar('rol')">
+                            <span>Cargo</span>
+                            @if (isSorted('rol')) {
+                            <i class="fa-solid ms-1" [class.fa-sort-up]="isAsc('rol')"
+                                [class.fa-sort-down]="!isAsc('rol')">
+                            </i>
+                            }
+                        </th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @for (u of usuarios; track u.usuario_id) {
+                    <tr>
+                        <td class="text-center">
+
+                            <div class="dropdown">
+                                <button class="btn btn-sm btn-secondary dropdown-toggle" type="button"
+                                    data-bs-toggle="dropdown" aria-expanded="false">
+                                    Opciones
+                                </button>
+
+                                <ul class="dropdown-menu">
+                                    <li *appCan="permisos.USUARIO.LIST">
+                                        <button class="dropdown-item" (click)="abrirVer(u)">
+                                            👁 Ver
+                                        </button>
+                                    </li>
+                                    <li *appCan="permisos.USUARIO.EDIT">
+                                        <button class="dropdown-item" (click)="abrirEditar(u)">
+                                            ✏ Editar
+                                        </button>
+                                    </li>
+                                    <li *appCan="permisos.USUARIO.PASSWORD">
+                                        <button class="dropdown-item" (click)="cambiarPassword(u)">
+                                            🔑 Resetear contraseña
+                                        </button>
+                                    </li>
+
+                                    <li>
+                                        <hr class="dropdown-divider">
+                                    </li>
+
+                                    <li *appCan="permisos.USUARIO.DELETE">
+                                        <button class="dropdown-item text-danger" (click)="eliminar(u)">
+                                            🗑 Eliminar
+                                        </button>
+                                    </li>
+                                </ul>
+
+                            </div>
+
+                        </td>
+
+
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <img [src]="u.avatar_url 
+                  ? imageService.getImageUrl(u.avatar_url) 
+                  : 'assets/img/default-user.png'" width="40" height="40" class="rounded-circle border" />
+                                <span class="ms-2 fw-semibold">
+                                    {{ u.nombre_completo }}
+                                </span>
+                            </div>
+                        </td>
+                        <td>{{ u.usuario }}</td>
+                        <td>{{ u.correo }}</td>
+                        <td>{{ u.rol }}</td>
+                        <td>
+                            <span [class.text-success]="u.estado === 1" [class.text-danger]="u.estado !== 1">
+                                {{ u.estado === 1 ? 'Activo' : 'Inactivo' }}
+                            </span>
+                        </td>
+                    </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="d-flex align-items-center justify-content-between align-item-center">
+            <div class="text-center me-2">
+                <small class="text-muted">
+                    Página {{ page }} de {{ totalPages }}
+                </small>
+            </div>
+            <div class="text-center">
+                <small class="text-muted">
+                    Mostrando {{ fromRecord }}–{{ toRecord }} de {{ total }}
+                </small>
+            </div>
+        </div>
+
+        @if (totalPages > 1) {
+        <nav class="d-flex justify-content-end mt-3">
+            <ul class="pagination pagination-sm mb-0">
+
+                <li class="page-item" [class.disabled]="page === 1" (click)="page > 1 && cambiarPagina(page - 1)">
+                    <a class="page-link">« Anterior</a>
+                </li>
+
+                @for (p of visiblePages; track p) {
+                <li class="page-item" [class.active]="page === p" (click)="cambiarPagina(p)">
+                    <a class="page-link">{{ p }}</a>
+                </li>
+                }
+
+                <li class="page-item" [class.disabled]="page === totalPages"
+                    (click)="page < totalPages && cambiarPagina(page + 1)">
+                    <a class="page-link">Siguiente »</a>
+                </li>
+
+            </ul>
+        </nav>
+
+        }
+
+
+    </div>
+</div>

@@ -1,0 +1,67 @@
+<div class="login-wrapper">
+
+  <div class="login-card">
+
+    <h1>Bienvenido a LA INDUMENTARIA</h1>
+
+    <div class="divider">
+      <span>Ingresá con</span>
+    </div>
+
+    <button class="btn-facebook">
+      <span class="icon">f</span>
+      Facebook
+    </button>
+
+    <div class="divider">
+      <span>O ingresá desde</span>
+    </div>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+
+      <label>Email</label>
+      <input 
+        type="email"
+        formControlName="email"
+        placeholder="Ingresá tu email">
+
+      <label>Contraseña</label>
+      <div class="password-container">
+        <input 
+          [type]="showPassword ? 'text' : 'password'"
+          formControlName="password"
+          placeholder="Ingresá tu contraseña">
+
+        <span class="eye" (click)="togglePassword()">
+          👁
+        </span>
+      </div>
+
+      <div class="forgot">
+        ¿Olvidaste tu contraseña?
+        <a>Click aquí</a>
+      </div>
+
+      <button class="btn-primary" type="submit">
+        Iniciar sesión
+      </button>
+
+    </form>
+
+    <p class="register-label">¿No estás registrado?</p>
+
+    <button class="btn-outline">
+      Registrate
+    </button>
+
+    <a routerLink="/login"  class="btn-business">
+      <div>
+        <strong>Tengo una Tienda o Local</strong>
+        <small>Ingresá aquí para gestionar tu negocio</small>
+      </div>
+      <span class="arrow">›</span>
+    </a>
+
+  </div>
+
+</div>

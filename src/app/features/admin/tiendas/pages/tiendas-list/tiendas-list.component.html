@@ -1,0 +1,184 @@
+<div class="card">
+
+    <div class="card-header">
+
+        <div class="text-start mb-2" *appCan="permisos.TIENDA.CREATE">
+            <button class="btn btn-primary btn-sm" routerLink="/admin/tiendas/nuevo">
+                <i class="fa-solid fa-plus me-1"></i>
+                Nueva Tienda
+            </button>
+        </div>
+
+        <div class="row align-items-center">
+
+            <div class="col">
+                <input type="text" class="form-control" placeholder="Buscar..." (input)="onSearch($event)" />
+            </div>
+
+            <div class="col text-end">
+                <label class="me-2">Mostrar:</label>
+                <select class="form-select d-inline-block w-auto" [value]="limit" (change)="cambiarLimit($event)">
+                    <option value="5">5</option>
+                    <option value="10">10</option>
+                    <option value="20">20</option>
+                    <option value="50">50</option>
+                </select>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover">
+                <thead>
+                    <tr>
+                        <th (click)="ordenar('tienda_id')" style="cursor:pointer">
+                            <span>Acciones</span>
+                            @if (isSorted('tienda_id')) {
+                            <i class="fa-solid ms-1" [class.fa-sort-up]="isAsc('tienda_id')"
+                                [class.fa-sort-down]="!isAsc('tienda_id')">
+                            </i>
+                            }
+                        </th>
+                        <th (click)="ordenar('nombre')">
+                            <span>TIENDA</span>
+                            @if (isSorted('nombre')) {
+                            <i class="fa-solid ms-1" [class.fa-sort-up]="isAsc('nombre')"
+                                [class.fa-sort-down]="!isAsc('nombre')">
+                            </i>
+                            }
+                        </th>
+                        <th (click)="ordenar('propietario')" style="cursor:pointer">
+                            <span>PROPIETARIO</span>
+                            @if (isSorted('propietario')) {
+                            <i class="fa-solid ms-1" [class.fa-sort-up]="isAsc('propietario')"
+                                [class.fa-sort-down]="!isAsc('propietario')">
+                            </i>
+                            }
+                        </th>
+                        <th (click)="ordenar('correo')">
+                            <span>Correo</span>
+                            @if (isSorted('correo')) {
+                            <i class="fa-solid ms-1" [class.fa-sort-up]="isAsc('correo')"
+                                [class.fa-sort-down]="!isAsc('correo')">
+                            </i>
+                            }
+                        </th>
+                        <th (click)="ordenar('celular')">
+                            <span>CELULAR</span>
+                            @if (isSorted('celular')) {
+                            <i class="fa-solid ms-1" [class.fa-sort-up]="isAsc('celular')"
+                                [class.fa-sort-down]="!isAsc('celular')">
+                            </i>
+                            }
+                        </th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @for (t of tiendas; track t.tienda_id) {
+                    <tr>
+                        <td class="text-center">
+
+                            <div class="dropdown">
+                                <button class="btn btn-sm btn-secondary dropdown-toggle" type="button"
+                                    data-bs-toggle="dropdown" aria-expanded="false">
+                                    Opciones
+                                </button>
+
+                                <ul class="dropdown-menu">
+                                    <li *appCan="permisos.TIENDA.LIST">
+                                        <!-- <button class="dropdown-item" (click)="abrirVer(t)"> -->]
+                                        <button class="dropdown-item">
+                                            👁 Ver
+                                        </button>
+                                    </li>
+                                    <!-- <li *appCan="permisos.USUARIO.EDIT">
+                                        <button class="dropdown-item" (click)="abrirEditar(t)">
+                                            ✏ Editar
+                                        </button>
+                                    </li> -->
+
+                                    <!-- <li>
+                                        <hr class="dropdown-divider">
+                                    </li>
+
+                                    <li *appCan="permisos.USUARIO.DELETE">
+                                        <button class="dropdown-item text-danger" (click)="eliminar(t)">
+                                            🗑 Eliminar
+                                        </button>
+                                    </li> -->
+                                </ul>
+
+                            </div>
+
+                        </td>
+
+
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <img [src]="t.logo 
+                  ? imageService.getImageUrl(t.logo) 
+                  : 'assets/img/default-user.png'" width="40" height="40" class="rounded-circle border" />
+                                <span class="ms-2 fw-semibold">
+                                    {{ t.nombre }}
+                                </span>
+                            </div>
+                        </td>
+                        <td>{{ t.propietario }}</td>
+                        <td>{{ t.correo }}</td>
+                        <td>{{ t.celular }}</td>
+                        <td>
+                            <span [class.text-success]="t.estado === 1" [class.text-danger]="t.estado !== 1">
+                                {{ t.estado === 1 ? 'Activo' : 'Inactivo' }}
+                            </span>
+                        </td>
+                    </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="d-flex align-items-center justify-content-between align-item-center">
+            <div class="text-center me-2">
+                <small class="text-muted">
+                    Página {{ page }} de {{ totalPages }}
+                </small>
+            </div>
+            <div class="text-center">
+                <small class="text-muted">
+                    Mostrando {{ fromRecord }}–{{ toRecord }} de {{ total }}
+                </small>
+            </div>
+        </div>
+
+        @if (totalPages > 1) {
+        <nav class="d-flex justify-content-end mt-3">
+            <ul class="pagination pagination-sm mb-0">
+
+                <li class="page-item" [class.disabled]="page === 1" (click)="page > 1 && cambiarPagina(page - 1)">
+                    <a class="page-link">« Anterior</a>
+                </li>
+
+                @for (p of visiblePages; track p) {
+                <li class="page-item" [class.active]="page === p" (click)="cambiarPagina(p)">
+                    <a class="page-link">{{ p }}</a>
+                </li>
+                }
+
+                <li class="page-item" [class.disabled]="page === totalPages"
+                    (click)="page < totalPages && cambiarPagina(page + 1)">
+                    <a class="page-link">Siguiente »</a>
+                </li>
+
+            </ul>
+        </nav>
+
+        }
+
+
+    </div>
+</div>
