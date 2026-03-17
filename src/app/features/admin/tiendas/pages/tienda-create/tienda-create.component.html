@@ -1,64 +1,297 @@
-<div class="card">
-    <div class="card-header">
-        <h4 class="mb-0">
-            <i class="fa-solid fa-map me-2"></i>
-            Mapa de Ubicación - Buenos Aires
-        </h4>
-        <small class="text-muted">
-            Arrastra el marcador azul o haz clic en cualquier lugar del mapa para agregar una nueva tienda
-        </small>
-    </div>
+<!-- tienda-create.component.html -->
+<div class="container-fluid py-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="mb-0">
+                        <i class="fa-solid fa-store me-2"></i>
+                        Crear Nueva Tienda
+                    </h4>
+                </div>
 
-    <div class="card-body">
-        <div id="map" style="height: 500px; width: 100%; border-radius: 8px; border: 1px solid #ddd;"></div>
+                <div class="card-body">
+                    <form [formGroup]="tiendaForm" (ngSubmit)="guardarTienda()">
+                        <div class="row">
+                            <!-- Columna izquierda - Datos básicos -->
+                            <div class="col-md-6">
+                                <h5 class="mb-3">Información Básica</h5>
+
+                                <!-- Nombre -->
+                                <div class="mb-3">
+                                    <label class="form-label">Nombre de la tienda *</label>
+                                    <input type="text" class="form-control" formControlName="nombre"
+                                        [class.is-invalid]="tiendaForm.get('nombre')?.invalid && tiendaForm.get('nombre')?.touched">
+                                    <div class="invalid-feedback"
+                                        *ngIf="tiendaForm.get('nombre')?.errors?.['required']">
+                                        El nombre es requerido
+                                    </div>
+                                    <div class="invalid-feedback"
+                                        *ngIf="tiendaForm.get('nombre')?.errors?.['maxlength']">
+                                        Máximo 100 caracteres
+                                    </div>
+                                </div>
+
+                                <!-- Descripción -->
+                                <div class="mb-3">
+                                    <label class="form-label">Descripción *</label>
+                                    <textarea class="form-control" formControlName="descripcion" rows="3"
+                                        [class.is-invalid]="tiendaForm.get('descripcion')?.invalid && tiendaForm.get('descripcion')?.touched"></textarea>
+                                    <div class="invalid-feedback"
+                                        *ngIf="tiendaForm.get('descripcion')?.errors?.['required']">
+                                        La descripción es requerida
+                                    </div>
+                                </div>
+
+                                <!-- Dirección -->
+                                <div class="mb-3">
+                                    <label class="form-label">Dirección *</label>
+                                    <input type="text" class="form-control" formControlName="direccion"
+                                        [class.is-invalid]="tiendaForm.get('direccion')?.invalid && tiendaForm.get('direccion')?.touched">
+                                    <div class="invalid-feedback"
+                                        *ngIf="tiendaForm.get('direccion')?.errors?.['required']">
+                                        La dirección es requerida
+                                    </div>
+                                </div>
+
+                                <!-- Contacto -->
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Celular *</label>
+                                        <input type="text" class="form-control" formControlName="celular"
+                                            [class.is-invalid]="tiendaForm.get('celular')?.invalid && tiendaForm.get('celular')?.touched">
+                                        <div class="invalid-feedback"
+                                            *ngIf="tiendaForm.get('celular')?.errors?.['required']">
+                                            El celular es requerido
+                                        </div>
+                                        <div class="invalid-feedback"
+                                            *ngIf="tiendaForm.get('celular')?.errors?.['pattern']">
+                                            Solo números permitidos
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Teléfono</label>
+                                        <input type="text" class="form-control" formControlName="telefono"
+                                            [class.is-invalid]="tiendaForm.get('telefono')?.invalid && tiendaForm.get('telefono')?.touched">
+                                    </div>
+                                </div>
+
+                                <!-- Correo -->
+                                <div class="mb-3">
+                                    <label class="form-label">Correo electrónico *</label>
+                                    <input type="email" class="form-control" formControlName="correo"
+                                        [class.is-invalid]="tiendaForm.get('correo')?.invalid && tiendaForm.get('correo')?.touched">
+                                    <div class="invalid-feedback"
+                                        *ngIf="tiendaForm.get('correo')?.errors?.['required']">
+                                        El correo es requerido
+                                    </div>
+                                    <div class="invalid-feedback" *ngIf="tiendaForm.get('correo')?.errors?.['email']">
+                                        Ingrese un correo válido
+                                    </div>
+                                </div>
+
+                                <!-- Logo -->
+                                <div class="mb-3">
+                                    <label class="form-label">Logo de la tienda</label>
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div class="logo-preview" *ngIf="logoPreview">
+                                            <img [src]="logoPreview" alt="Logo preview" class="img-thumbnail"
+                                                style="max-width: 100px;">
+                                            <button type="button" class="btn btn-sm btn-danger mt-2"
+                                                (click)="eliminarLogo()">
+                                                <i class="fa-solid fa-trash"></i> Eliminar
+                                            </button>
+                                        </div>
+                                        <div class="flex-grow-1">
+                                            <input type="file" class="form-control" (change)="onLogoSelected($event)"
+                                                accept="image/*" #fileInput>
+                                            <small class="text-muted">Formatos permitidos: JPG, PNG, GIF</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Columna derecha - Mapa -->
+                            <div class="col-md-6">
+                                <h5 class="mb-3">Ubicación en el Mapa *</h5>
+
+                                <!-- Mapa -->
+                                <div class="mb-3">
+                                    <div id="map"
+                                        style="height: 300px; width: 100%; border-radius: 8px; border: 1px solid #ddd;">
+                                    </div>
+                                    <small class="text-muted d-block mt-2">
+                                        <i class="fa-solid fa-info-circle me-1"></i>
+                                        Arrastra el marcador azul o haz clic en el mapa para seleccionar la ubicación
+                                    </small>
+                                </div>
+
+                                <!-- Coordenadas -->
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Latitud</label>
+                                        <input type="text" class="form-control" formControlName="latitud" readonly
+                                            [class.is-invalid]="tiendaForm.get('latitud')?.invalid && tiendaForm.get('latitud')?.touched">
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Longitud</label>
+                                        <input type="text" class="form-control" formControlName="longitud" readonly
+                                            [class.is-invalid]="tiendaForm.get('longitud')?.invalid && tiendaForm.get('longitud')?.touched">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Horarios -->
+                        <div class="row mt-4">
+                            <div class="col-12">
+                                <h5 class="mb-3">Horarios de Atención *</h5>
+                                <div class="alert alert-warning"
+                                    *ngIf="horariosArray.errors?.['required'] && horariosArray.touched">
+                                    Debes seleccionar al menos un horario
+                                </div>
+
+                                <div class="row" *ngIf="!loading">
+                                    <div class="col-md-3 mb-2" *ngFor="let horario of horarios; let i = index">
+                                        <div class="form-check">
+                                            <!-- CORREGIDO: Usar el método auxiliar para castear a FormControl -->
+                                            <input class="form-check-input" type="checkbox" [formControlName]="i"
+                                                [id]="'horario_' + i">
+                                            <label class="form-check-label" [for]="'horario_' + i">
+                                                {{ horario.dia }}
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div *ngIf="loading" class="text-center py-3">
+                                    <div class="spinner-border text-primary" role="status">
+                                        <span class="visually-hidden">Cargando horarios...</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Preguntas y Respuestas -->
+                        <div class="row mt-4">
+                            <div class="col-12">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <h5 class="mb-0">Preguntas Frecuentes *</h5>
+                                    <button type="button" class="btn btn-primary btn-sm" (click)="abrirModalPregunta()">
+                                        <i class="fa-solid fa-plus me-1"></i>
+                                        Agregar Pregunta
+                                    </button>
+                                </div>
+
+                                <div class="alert alert-warning"
+                                    *ngIf="preguntasArray.errors?.['minLength'] && preguntasArray.touched">
+                                    Debes agregar al menos una pregunta
+                                </div>
+
+                                <div class="list-group" *ngIf="preguntasArray.length > 0">
+                                    <div class="list-group-item"
+                                        *ngFor="let pregunta of preguntasArray.controls; let i = index">
+                                        <div class="d-flex justify-content-between align-items-start">
+                                            <div class="flex-grow-1">
+                                                <div class="fw-bold">Pregunta: {{ pregunta.get('pregunta')?.value }}
+                                                </div>
+                                                <div class="text-muted mt-1">Respuesta: {{
+                                                    pregunta.get('respuesta')?.value }}</div>
+                                            </div>
+                                            <div class="btn-group">
+                                                <button type="button" class="btn btn-sm btn-outline-primary"
+                                                    (click)="abrirModalPregunta(i)">
+                                                    <i class="fa-solid fa-edit"></i>
+                                                </button>
+                                                <button type="button" class="btn btn-sm btn-outline-danger"
+                                                    (click)="eliminarPregunta(i)">
+                                                    <i class="fa-solid fa-trash"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div *ngIf="preguntasArray.length === 0"
+                                    class="text-center py-4 text-muted border rounded">
+                                    <i class="fa-solid fa-question-circle fa-2x mb-2"></i>
+                                    <p>No hay preguntas agregadas. Haz clic en "Agregar Pregunta" para comenzar.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Botones de acción -->
+                        <div class="row mt-4">
+                            <div class="col-12">
+                                <hr>
+                                <div class="d-flex justify-content-end gap-2">
+                                    <button type="button" class="btn btn-secondary" routerLink="/tiendas">
+                                        Cancelar
+                                    </button>
+                                    <button type="submit" class="btn btn-primary"
+                                        [disabled]="tiendaForm.invalid || submitting">
+                                        <i class="fa-solid fa-save me-2"></i>
+                                        {{ submitting ? 'Guardando...' : 'Guardar Tienda' }}
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
     </div>
 </div>
 
-<!-- Modal para agregar nueva tienda -->
-@if (showModal) {
-<div class="modal-overlay" (click)="cerrarModal()">
+<!-- Modal para seleccionar ubicación en el mapa -->
+@if (showMapModal) {
+<div class="modal-overlay" (click)="cerrarModalMapa()">
     <div class="modal-container" (click)="$event.stopPropagation()">
         <div class="modal-header">
             <h5 class="modal-title">
-                <i class="fa-solid fa-store me-2"></i>
-                Agregar Nueva Tienda
+                <i class="fa-solid fa-map-marker-alt me-2"></i>
+                Confirmar Ubicación
             </h5>
-            <button type="button" class="btn-close" (click)="cerrarModal()">×</button>
+            <button type="button" class="btn-close" (click)="cerrarModalMapa()">×</button>
         </div>
 
         <div class="modal-body">
-            <div class="mb-3">
-                <label class="form-label">Nombre de la tienda</label>
-                <input type="text" class="form-control" [(ngModel)]="nuevaDescripcion"
-                    placeholder="Ej: Tienda Centro, Sucursal Norte, etc." autofocus>
-            </div>
-
-            <div class="row mb-3">
-                <div class="col-md-6">
-                    <label class="form-label">Latitud</label>
-                    <input type="text" class="form-control" [value]="nuevaLat.toFixed(6)" readonly>
-                </div>
-                <div class="col-md-6">
-                    <label class="form-label">Longitud</label>
-                    <input type="text" class="form-control" [value]="nuevaLng.toFixed(6)" readonly>
-                </div>
-            </div>
-
-            <div class="alert alert-info small">
-                <i class="fa-solid fa-info-circle me-2"></i>
-                La ubicación se seleccionó en el mapa. Completa el nombre para guardar.
+            <p>¿Deseas usar esta ubicación para la tienda?</p>
+            <div class="alert alert-info">
+                <strong>Coordenadas:</strong><br>
+                Latitud: {{ nuevaLat.toFixed(6) }}<br>
+                Longitud: {{ nuevaLng.toFixed(6) }}
             </div>
         </div>
 
         <div class="modal-footer">
-            <button type="button" class="btn btn-secondary" (click)="cerrarModal()">
+            <button type="button" class="btn btn-secondary" (click)="cerrarModalMapa()">
                 Cancelar
             </button>
-            <button type="button" class="btn btn-primary" (click)="guardarNuevaTienda()"
-                [disabled]="!nuevaDescripcion.trim()">
-                <i class="fa-solid fa-save me-2"></i>
-                Guardar Tienda
+            <button type="button" class="btn btn-primary" (click)="seleccionarUbicacion(nuevaLat, nuevaLng)">
+                <i class="fa-solid fa-check me-2"></i>
+                Confirmar Ubicación
             </button>
+        </div>
+    </div>
+</div>
+}
+
+<!-- Modal para agregar/editar preguntas -->
+@if (showPreguntaModal) {
+<div class="modal-overlay" (click)="showPreguntaModal = false">
+    <div class="modal-container" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+            <h5 class="modal-title">
+                <i class="fa-solid fa-question-circle me-2"></i>
+                {{ preguntaEditando ? 'Editar' : 'Nueva' }} Pregunta
+            </h5>
+            <button type="button" class="btn-close" (click)="showPreguntaModal = false">×</button>
+        </div>
+
+        <div class="modal-body">
+            <app-pregunta-form [preguntaData]="preguntaEditando" (onSave)="guardarPregunta($event)"
+                (onCancel)="showPreguntaModal = false">
+            </app-pregunta-form>
         </div>
     </div>
 </div>

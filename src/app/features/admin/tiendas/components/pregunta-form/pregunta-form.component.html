@@ -1,0 +1,23 @@
+<div class="pregunta-form">
+    <div class="mb-3">
+        <label class="form-label">Pregunta *</label>
+        <input type="text" class="form-control" [(ngModel)]="pregunta"
+            placeholder="Ej: ¿Cuál es el horario de atención?">
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Respuesta *</label>
+        <textarea class="form-control" [(ngModel)]="respuesta" rows="3"
+            placeholder="Ej: Atendemos de lunes a viernes de 9am a 6pm"></textarea>
+    </div>
+
+    <div class="d-flex justify-content-end gap-2">
+        <button type="button" class="btn btn-secondary" (click)="cancelar()">
+            Cancelar
+        </button>
+        <button type="button" class="btn btn-primary" (click)="guardar()"
+            [disabled]="!pregunta.trim() || !respuesta.trim()">
+            Guardar Pregunta
+        </button>
+    </div>
+</div>

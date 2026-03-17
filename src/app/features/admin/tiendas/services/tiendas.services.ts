@@ -3,8 +3,9 @@ import { Injectable } from '@angular/core';
 import { Observable, throwError } from 'rxjs';
 import { environment } from '../../../../../environments/environment';
 import { ApiErrorResponse, ApiResponse } from '../../../../core/models/api-response.model';
-import { catchError } from 'rxjs/operators'; 
-import { TiendasResponse } from '../models/tienda.model';
+import { catchError } from 'rxjs/operators';
+import { Tienda, TiendasResponse } from '../models/tienda.model';
+import { HorarioTienda } from '../models/horario.model';
 
 @Injectable({
     providedIn: 'root'
@@ -38,6 +39,14 @@ export class TiendasService {
         });
     }
 
+    // obtener horarios
+    obtenerTodosHorarios() {
+        return this.http.get<ApiResponse<HorarioTienda[]>>(
+            `${environment.apiUrl}/admin/horarios/dias`
+        );
+    }
+
+
 
     // obtener tienda por id
     // obtenerUsuario(id: number) {
@@ -46,20 +55,14 @@ export class TiendasService {
     //     );
     // }
 
-    // obtener preguntas
-    // obtenerRolesActivos() {
-    //     return this.http.get<ApiResponse<RolUsu[]>>(
-    //         `${environment.apiUrl}/admin/roles/activos`
-    //     );
-    // }
 
     // crear tienda
-    // crear(data: FormData): Observable<ApiResponse<Usuario>> {
-    //     return this.http.post<ApiResponse<Usuario>>(this.apiUrl, data)
-    //         .pipe(
-    //             catchError(this.handleError)
-    //         );
-    // }
+    crearTienda(data: FormData): Observable<ApiResponse<Tienda>> {
+        return this.http.post<ApiResponse<Tienda>>(this.apiUrl, data)
+            .pipe(
+                catchError(this.handleError)
+            );
+    }
 
     // actualizar tienda
     // actualizar(id: number, data: FormData): Observable<ApiResponse<Usuario>> {
@@ -77,7 +80,7 @@ export class TiendasService {
     //         );
     // }
 
-    
+
 
     // Manejo centralizado de errores
     private handleError(error: any): Observable<never> {
